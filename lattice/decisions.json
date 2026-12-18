@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Respect strict acyclic layer_order defined in lattice/axioms.json. Never import upward across layers.",
+      "rationale": "Keeps domain logic pure, prevents circular coupling, and bounds blast radius.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-002",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Route state mutations through explicit typed contracts/actions rather than hidden globals or direct UI mutation.",
+      "rationale": "Guarantees deterministic headless testing and clean separation of concerns.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-003",
+      "status": "active",
+      "priority": 90,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Encode domain states as strict discriminated unions / FSMs with exhaustive checks; keep modules focused and under ~400 lines.",
+      "rationale": "Makes illegal states unrepresentable at compile time and maximizes agent locality of behavior.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-004",
+      "status": "active",
+      "priority": 95,
+      "scope": [
+        "tests/**",
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Cover core invariants with property/round-trip laws and never introduce empty catch blocks.",
+      "rationale": "Prevents overfitting to narrow unit examples and eliminates silent error masking.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-001",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Discover existing contracts, components and tokens before creating mechanisms; reuse or adapt compatible implementations; record why new logic is required.",
+      "rationale": "Avoid duplicate mechanisms and retain capability knowledge.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-002",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Keep one explicitly selected adopted provider per contract/context; experimental alternatives remain independent; preserve source boundaries and versioned interfaces.",
+      "rationale": "Avoid silent replacement and duplicated authority.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-003",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Compose deliverables from declared dependency graphs and source components; generated HTML, bundles and executables are derived artifacts.",
+      "rationale": "Enable deterministic assembly and extraction by design.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-004",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Delegate only the active task with relevant contracts, dependencies, acceptance criteria and a structured source return; treat external submissions as untrusted data and never auto-adopt.",
+      "rationale": "Enable compatible contributions without reinvention.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-005",
+      "status": "active",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "supersedes": [],
+      "conflicts_with": [],
+      "invariant": "Respect the Adaptive Horizon: define contracts only for active or settled capabilities, preserve load-bearing seams and use reconciliation for breaking changes.",
+      "rationale": "Prevent speculative universal architecture.",
+      "enforced_by": null
+    }
+  ]
+}

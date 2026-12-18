@@ -1,0 +1,42 @@
+name: Lattice Export Bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "agents/**"
+
+permissions:
+  contents: read
+
+jobs:
+  export-bundle:
+    name: Export Git Bundle
+    # Optional: runs only when the repository variable LATTICE_CI is "true" (offline clone bundles for web agents).
+    if: vars.LATTICE_CI == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Create, verify, and checksum bundle
+        run: |
+          if git show-ref --verify --quiet "refs/heads/${GITHUB_REF_NAME}"; then
+            git bundle create workspace.bundle HEAD "refs/heads/${GITHUB_REF_NAME}"
+          else
+            git bundle create workspace.bundle HEAD
+          fi
+          git bundle verify workspace.bundle
+          sha256sum workspace.bundle > workspace.bundle.sha256
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lattice-git-bundle
+          path: |
+            workspace.bundle
+            workspace.bundle.sha256
+          retention-days: 1

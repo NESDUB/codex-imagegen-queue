@@ -1,0 +1,19 @@
+# Guardrail ownership (review requests are automatic on public repos or GitHub Pro).
+# package.json and lockfiles are intentionally not owned: dependencies are open.
+
+# 1. Agent Bootstrap, North Star, Decisions & Adaptive Horizon
+/AGENTS.md               @NESDUB
+/CLAUDE.md               @NESDUB
+/GEMINI.md               @NESDUB
+/.claude/                @NESDUB
+/lattice/                @NESDUB
+
+# 2. Harness & GitHub configuration
+/scripts/lattice.ts      @NESDUB
+/.github/                @NESDUB
+
+# 3. Test assertions
+/tests/                  @NESDUB
+
+/scripts/composition/    @NESDUB
+/skills/lattice*/        @NESDUB

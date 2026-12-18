@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "project": "__PROJECT_NAME__",
+  "owner_locked": true,
+  "authority_order": [
+    "explicit_owner_directive",
+    "lattice/axioms.json",
+    "lattice/decisions.json",
+    "lattice/frontier.json",
+    "executable_contracts_and_laws",
+    "active_task_scope"
+  ],
+  "concept": "Replace with the current one-sentence statement of what this project is. It may evolve; record each change in concept_history.",
+  "concept_history": [],
+  "pillars": [
+    {
+      "id": "PIL-1",
+      "name": "Deterministic Tested Core",
+      "done_when": "Core domain contracts and mutations execute headlessly through typed actions with deterministic automated laws passing."
+    },
+    {
+      "id": "PIL-2",
+      "name": "Safe Evolvable Architecture",
+      "done_when": "Dependencies flow strictly forward along layer_order and provisional seams remain isolated behind typed contracts."
+    }
+  ],
+  "non_goals": [
+    "Do not introduce hidden global singletons, implicit auto-registration, or untyped escape hatches.",
+    "Do not weaken existing tests, suppress type errors with 'any' or '@ts-ignore', or swallow exceptions silently.",
+    "Do not write premature architecture, schemas, or file blueprints for uncommitted capabilities on the horizon map."
+  ],
+  "layer_order": [
+    "schema",
+    "core",
+    "actions",
+    "ui"
+  ],
+  "invariants": [
+    "Dependencies flow strictly forward along layer_order; upward and cyclic imports are forbidden.",
+    "Core domain mutations execute through explicit, typed contracts covered by deterministic automated tests.",
+    "Discover and reuse compatible mechanisms; keep one explicitly selected authoritative provider per contract and composition.",
+    "Build artifacts derive from modular sources with declared dependencies; outsourced implementations preserve source boundaries and contracts."
+  ],
+  "halt_triggers": [
+    "Any UNSAT_CONFLICT reported by `scripts/lattice.ts resolve` or `compile`.",
+    "Any Horizon violation (fog-of-war breach, >1 active capability, or ungrounded dependency).",
+    "Any high-blast-radius ambiguity: product concept, pillars, non-goals, security or user data, public contracts, load-bearing seams, or irreversible/outward-facing actions. Low-radius gaps proceed on a stated ASSUMED default.",
+    "Any task requiring edits to locked files (governance, horizon files, harness, or existing test assertions). Concept changes with a concept_history entry and dependency changes are not locked-file edits."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "contracts": {
+    "signal@1": "contracts/signal.md",
+    "theme@1": "contracts/theme.md",
+    "renderer@1": "contracts/renderer.md"
+  },
+  "components": [
+    "components/signal.synthetic/component.json",
+    "components/theme.daylight/component.json",
+    "components/renderer.bars/component.json",
+    "components/renderer.ring/component.json"
+  ],
+  "active": {
+    "signal@1": "signal.synthetic@1.0.0",
+    "theme@1": "theme.daylight@1.0.0",
+    "renderer@1": "renderer.bars@1.0.0"
+  }
+}

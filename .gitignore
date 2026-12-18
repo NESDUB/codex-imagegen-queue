@@ -1,0 +1,6 @@
+# Lattice local runtime state (drift/realizations, handoff acks, forks)
+.lattice/
+
+# OS & package artifacts
+.DS_Store
+node_modules/

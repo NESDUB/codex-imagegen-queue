@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "signal.synthetic",
+  "version": "1.0.0",
+  "provides": "signal@1",
+  "requires": [],
+  "kind": "logic",
+  "targets": [
+    "web"
+  ],
+  "lifecycle": "adopted",
+  "provenance": "Original deterministic Lattice demonstration; not audio research",
+  "entry": "index.mjs",
+  "files": [
+    "index.mjs"
+  ]
+}

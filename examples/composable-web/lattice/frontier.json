@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "capability_id": "CAP-1",
+  "grounded_in_commit": null,
+  "architecture_notes": [
+    "Keep bottom-layer domain contracts pure in src/schema/ with zero upward imports."
+  ],
+  "seams": {
+    "load_bearing": [
+      "src/schema/geometry.ts domain types and validity predicates"
+    ],
+    "provisional": [
+      "Starter geometry example contracts (replace with project-specific domain schema)"
+    ]
+  },
+  "done_predicates": [
+    "All starter schema contracts compile cleanly under strict TypeScript",
+    "Property and round-trip laws in tests/laws/invariants.law.test.ts pass deterministically"
+  ],
+  "open_realizations": []
+}

@@ -1,0 +1,2 @@
+# renderer@1
+Browser ESM `@lattice/renderer@1` exports `mount(host, context)` returning `{render(frame), dispose()}`. host is an HTMLElement dedicated to component; context.tokens is frozen theme@1 tokens. frame is immutable `{amplitudes: readonly number[64], phase: number}`. No global DOM mutation, engine calls, clocks, capture, or host state. Render synchronously; dispose removes owned DOM/listeners. Preserve the host element.

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "target": "web",
+  "roots": [
+    "signal@1",
+    "theme@1",
+    "renderer@1"
+  ],
+  "template": "host.html",
+  "selections": {
+    "renderer@1": "renderer.ring@1.0.0"
+  },
+  "experimental": true
+}

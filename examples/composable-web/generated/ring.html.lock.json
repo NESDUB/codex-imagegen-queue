@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "target": "web",
+  "contracts": [
+    {
+      "id": "renderer@1",
+      "sha256": "395bd993233d11e1d0a54b2a63d1e9dd3374c0f812870c139d706e5d3d187e82"
+    },
+    {
+      "id": "signal@1",
+      "sha256": "b42253cf3fac848a2f5436e8ffe8cf12e771247406bb08184e3964cea94e8cff"
+    },
+    {
+      "id": "theme@1",
+      "sha256": "6aeac78442c8a570a8e1fdfc660aaa965ff35906d927c7ba25cd3c00e9de1ccf"
+    }
+  ],
+  "components": [
+    {
+      "ref": "signal.synthetic@1.0.0",
+      "provides": "signal@1",
+      "manifest_sha256": "278c975e3086629c277ce66eee5e8113087db227ef37c0dd4177d94ec20211b6",
+      "files": [
+        {
+          "path": "index.mjs",
+          "sha256": "133b286ee4585958f4327d021d25c707431305d22099a2baf30cdd23246306c7"
+        }
+      ]
+    },
+    {
+      "ref": "theme.daylight@1.0.0",
+      "provides": "theme@1",
+      "manifest_sha256": "c4c0443b269f2fb83337cbf6510e8649223058904808577bb3265e70851491ce",
+      "files": [
+        {
+          "path": "index.mjs",
+          "sha256": "1ab633c7c8fe43eaee0bc651435ce3a9cd68fb2a51c073b7540e967c987b3af7"
+        }
+      ]
+    },
+    {
+      "ref": "renderer.ring@1.0.0",
+      "provides": "renderer@1",
+      "manifest_sha256": "bc43de56b135f452b6fc32236c27658e11f2ba598e6c41df2290bfd3bac041ba",
+      "files": [
+        {
+          "path": "index.mjs",
+          "sha256": "5adcf4df515473e242a418b2c98f7f414a8d00e705ac95089ee228e7988a72c6"
+        }
+      ]
+    }
+  ],
+  "template": "host.html",
+  "template_sha256": "b0b33832ae0d0f8fdeb3c9e770914f60fea017c6a290cd40a9013c8bf58f0ee6",
+  "html_sha256": "c107c3262aafd03aa7627bc5ca39dd7cafdfd32329685a68bc44ee962cc66392"
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lattice composition example</title><script type="importmap">
+{
+  "imports": {
+    "@lattice/signal@1": "data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIHNhbXBsZShwaGFzZSl7cmV0dXJuIE9iamVjdC5mcmVlemUoQXJyYXkuZnJvbSh7bGVuZ3RoOjY0fSwoXyxpKT0+LjA4Ky45MipNYXRoLmFicyhNYXRoLnNpbihpKi4yOStwaGFzZSo2LjI4MykqTWF0aC5jb3MoaSouNzEpKSkpO30K",
+    "@lattice/theme@1": "data:text/javascript;base64,ZXhwb3J0IGNvbnN0IHRva2Vucz1PYmplY3QuZnJlZXplKHtzdXJmYWNlOiIjQzlDOEMwIixpbms6IiMyOTJiMmIiLGFjY2VudDoiIzY2NGU3OCIscmFpbDoiI2E2YTZhNiJ9KTsK",
+    "@lattice/renderer@1": "data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIG1vdW50KGhvc3Qse3Rva2Vuc30pe2NvbnN0IHN2Zz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnc3ZnJyk7c3ZnLnNldEF0dHJpYnV0ZSgndmlld0JveCcsJzAgMCAzMjAgMTgwJyk7c3ZnLnNldEF0dHJpYnV0ZSgnYXJpYS1sYWJlbCcsJ1JhZGlhbCBhbXBsaXR1ZGUgYmFycycpO2hvc3QuYXBwZW5kKHN2Zyk7cmV0dXJuIHtyZW5kZXIoZnJhbWUpe3N2Zy5yZXBsYWNlQ2hpbGRyZW4oKTtmcmFtZS5hbXBsaXR1ZGVzLmZvckVhY2goKGEsaSk9Pntjb25zdCB0PWkqTWF0aC5QSS8zMixyPTU4LGg9YSoyNjtjb25zdCBsaW5lPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUyhzdmcubmFtZXNwYWNlVVJJLCdsaW5lJyk7Zm9yKGNvbnN0IFtrLHZdIG9mIE9iamVjdC5lbnRyaWVzKHt4MToxNjArKHItaCkqTWF0aC5zaW4odCkseTE6OTAtKHItaCkqTWF0aC5jb3ModCkseDI6MTYwKyhyK2gpKk1hdGguc2luKHQpLHkyOjkwLShyK2gpKk1hdGguY29zKHQpLHN0cm9rZTp0b2tlbnMuYWNjZW50LCdzdHJva2Utd2lkdGgnOjN9KSlsaW5lLnNldEF0dHJpYnV0ZShrLHYpO3N2Zy5hcHBlbmQobGluZSk7fSk7fSxkaXNwb3NlKCl7c3ZnLnJlbW92ZSgpO319O30K"
+  }
+}
+</script><style>body{font:16px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}main{width:min(600px,90vw);padding:32px}h1{font-size:24px}#view svg{width:100%;display:block}button,input{font:inherit}small{display:block;margin-top:12px}label{display:block}input{width:100%}</style></head><body><main><h1>One signal, interchangeable views</h1><p>Deterministic synthetic input — no recording or inference.</p><div id="view"></div><label>Phase <input id="phase" type="range" min="0" max="0.99" step="0.01" value="0.25"></label><button id="clear">Dispose renderer</button><small id="status" role="status"></small></main><script type="module">
+import {sample} from '@lattice/signal@1';import {tokens} from '@lattice/theme@1';import {mount} from '@lattice/renderer@1';
+document.body.style.background=tokens.surface;document.body.style.color=tokens.ink;const view=document.querySelector('#view'),phase=document.querySelector('#phase'),status=document.querySelector('#status');const renderer=mount(view,{tokens});function update(){const p=Number(phase.value),amplitudes=sample(p);renderer.render(Object.freeze({amplitudes,phase:p}));status.textContent='64 amplitudes · phase '+p.toFixed(2);window.exampleFrame=amplitudes;}phase.addEventListener('input',update);document.querySelector('#clear').onclick=()=>{renderer.dispose();phase.removeEventListener('input',update);phase.disabled=true;status.textContent='Disposed';};update();
+</script>
+<script type="application/json" id="lattice-source-v1">
+{
+  "schema_version": 1,
+  "manifest": {
+    "schema_version": 1,
+    "id": "renderer.ring",
+    "version": "1.0.0",
+    "provides": "renderer@1",
+    "requires": [
+      "theme@1"
+    ],
+    "kind": "renderer",
+    "targets": [
+      "web"
+    ],
+    "lifecycle": "experimental",
+    "provenance": "Original deterministic Lattice demonstration; not audio research",
+    "entry": "index.mjs",
+    "files": [
+      "index.mjs"
+    ]
+  },
+  "files": [
+    {
+      "path": "index.mjs",
+      "text": "export function mount(host,{tokens}){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 320 180');svg.setAttribute('aria-label','Radial amplitude bars');host.append(svg);return {render(frame){svg.replaceChildren();frame.amplitudes.forEach((a,i)=>{const t=i*Math.PI/32,r=58,h=a*26;const line=document.createElementNS(svg.namespaceURI,'line');for(const [k,v] of Object.entries({x1:160+(r-h)*Math.sin(t),y1:90-(r-h)*Math.cos(t),x2:160+(r+h)*Math.sin(t),y2:90-(r+h)*Math.cos(t),stroke:tokens.accent,'stroke-width':3}))line.setAttribute(k,v);svg.append(line);});},dispose(){svg.remove();}};}\n",
+      "sha256": "5adcf4df515473e242a418b2c98f7f414a8d00e705ac95089ee228e7988a72c6"
+    }
+  ]
+}
+</script>
+</body></html>

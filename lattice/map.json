@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "pillar": "PIL-1",
+      "outcome": "Establish foundational bottom-layer domain contracts and automated invariant laws.",
+      "depends_on": [],
+      "state": "active"
+    },
+    {
+      "id": "CAP-2",
+      "pillar": "PIL-2",
+      "outcome": "Implement core domain operations and typed actions on top of settled contracts.",
+      "depends_on": ["CAP-1"],
+      "state": "uncommitted"
+    }
+  ]
+}

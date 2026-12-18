@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "theme.daylight",
+  "version": "1.0.0",
+  "provides": "theme@1",
+  "requires": [],
+  "kind": "theme",
+  "targets": [
+    "web"
+  ],
+  "lifecycle": "adopted",
+  "provenance": "Original deterministic Lattice demonstration; not audio research",
+  "entry": "index.mjs",
+  "files": [
+    "index.mjs"
+  ]
+}

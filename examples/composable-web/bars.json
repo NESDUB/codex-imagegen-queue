@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "target": "web",
+  "roots": [
+    "signal@1",
+    "theme@1",
+    "renderer@1"
+  ],
+  "template": "host.html"
+}

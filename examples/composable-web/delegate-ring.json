@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "frontier": "CAP-1",
+  "objective": "Provide an alternative radial amplitude visualization; keep the host and signal engine unchanged.",
+  "target": "web",
+  "component": {
+    "id": "renderer.ring",
+    "version": "1.0.0",
+    "provides": "renderer@1",
+    "requires": [
+      "theme@1"
+    ],
+    "kind": "renderer"
+  },
+  "acceptance": [
+    "Consume the provided immutable frame and semantic tokens.",
+    "Draw 64 amplitudes radially, respond to phase-driven frame updates, remove owned DOM on dispose.",
+    "Do not implement a second signal generator or any audio logic."
+  ]
+}

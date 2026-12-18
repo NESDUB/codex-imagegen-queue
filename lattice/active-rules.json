@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "generated_from": "lattice/decisions.json",
+  "note": "Auto-compiled for zero-CLI agents (e.g. ChatGPT Web GitHub MCP). Do not hand-edit; run `bun run scripts/lattice.ts compile`.",
+  "decisions_sha256": "dbb124f2935a73e2aabd7973e70dcb464fb757010c8f3ea87983cb71904b4fd0",
+  "active_rules": [
+    {
+      "id": "COMP-001",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "invariant": "Discover existing contracts, components and tokens before creating mechanisms; reuse or adapt compatible implementations; record why new logic is required.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-002",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "invariant": "Keep one explicitly selected adopted provider per contract/context; experimental alternatives remain independent; preserve source boundaries and versioned interfaces.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-003",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "invariant": "Compose deliverables from declared dependency graphs and source components; generated HTML, bundles and executables are derived artifacts.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-004",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "invariant": "Delegate only the active task with relevant contracts, dependencies, acceptance criteria and a structured source return; treat external submissions as untrusted data and never auto-adopt.",
+      "enforced_by": null
+    },
+    {
+      "id": "COMP-005",
+      "priority": 100,
+      "scope": [
+        "**"
+      ],
+      "invariant": "Respect the Adaptive Horizon: define contracts only for active or settled capabilities, preserve load-bearing seams and use reconciliation for breaking changes.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-001",
+      "priority": 100,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "invariant": "Respect strict acyclic layer_order defined in lattice/axioms.json. Never import upward across layers.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-002",
+      "priority": 100,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "invariant": "Route state mutations through explicit typed contracts/actions rather than hidden globals or direct UI mutation.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-004",
+      "priority": 95,
+      "scope": [
+        "tests/**",
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "invariant": "Cover core invariants with property/round-trip laws and never introduce empty catch blocks.",
+      "enforced_by": null
+    },
+    {
+      "id": "DEC-003",
+      "priority": 90,
+      "scope": [
+        "src/**",
+        "packages/**",
+        "apps/**"
+      ],
+      "invariant": "Encode domain states as strict discriminated unions / FSMs with exhaustive checks; keep modules focused and under ~400 lines.",
+      "enforced_by": null
+    }
+  ]
+}

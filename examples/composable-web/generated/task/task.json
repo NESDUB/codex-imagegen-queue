@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "frontier": "CAP-1",
+  "objective": "Provide an alternative radial amplitude visualization; keep the host and signal engine unchanged.",
+  "component": {
+    "id": "renderer.ring",
+    "version": "1.0.0",
+    "provides": "renderer@1",
+    "requires": [
+      "theme@1"
+    ],
+    "kind": "renderer"
+  },
+  "target": "web",
+  "acceptance": [
+    "Consume the provided immutable frame and semantic tokens.",
+    "Draw 64 amplitudes radially, respond to phase-driven frame updates, remove owned DOM on dispose.",
+    "Do not implement a second signal generator or any audio logic."
+  ],
+  "dependency_lock": {
+    "schema_version": 1,
+    "target": "web",
+    "contracts": [
+      {
+        "id": "theme@1",
+        "sha256": "6aeac78442c8a570a8e1fdfc660aaa965ff35906d927c7ba25cd3c00e9de1ccf"
+      }
+    ],
+    "components": [
+      {
+        "ref": "theme.daylight@1.0.0",
+        "provides": "theme@1",
+        "manifest_sha256": "c4c0443b269f2fb83337cbf6510e8649223058904808577bb3265e70851491ce",
+        "files": [
+          {
+            "path": "index.mjs",
+            "sha256": "1ab633c7c8fe43eaee0bc651435ce3a9cd68fb2a51c073b7540e967c987b3af7"
+          }
+        ]
+      }
+    ]
+  },
+  "contract_hashes": [
+    {
+      "id": "renderer@1",
+      "sha256": "395bd993233d11e1d0a54b2a63d1e9dd3374c0f812870c139d706e5d3d187e82"
+    },
+    {
+      "id": "theme@1",
+      "sha256": "6aeac78442c8a570a8e1fdfc660aaa965ff35906d927c7ba25cd3c00e9de1ccf"
+    }
+  ],
+  "reference_hashes": [],
+  "governance": {
+    "axioms_sha256": "289c3c916a7b277ae3dedbbd501444ed84d3bcd570773114a92a31bde0b7193f",
+    "active_rules_sha256": "ffab73d9a4669be468e22776a1e8c5d0aa13b78b5ddb1e3347c502257a83dcd5",
+    "frontier_sha256": "0e58b4854311ecc35361ee02399d94c5737b22877ec80b06e522404cd95ebd02"
+  }
+}

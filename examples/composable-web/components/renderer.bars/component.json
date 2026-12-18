@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "renderer.bars",
+  "version": "1.0.0",
+  "provides": "renderer@1",
+  "requires": [
+    "theme@1"
+  ],
+  "kind": "renderer",
+  "targets": [
+    "web"
+  ],
+  "lifecycle": "adopted",
+  "provenance": "Original deterministic Lattice demonstration; not audio research",
+  "entry": "index.mjs",
+  "files": [
+    "index.mjs"
+  ]
+}
