@@ -10,7 +10,7 @@
     "executable_contracts_and_laws",
     "active_task_scope"
   ],
-  "concept": "Replace with the current one-sentence statement of what this project is. It may evolve; record each change in concept_history.",
+  "concept": "A general-purpose command-line queue that runs image jobs through Codex's built-in image generation (no API key) and post-processes the results, starting with transparent UI cutouts checked for real alpha and cropped to their alpha bounding box.",
   "concept_history": [],
   "pillars": [
     {

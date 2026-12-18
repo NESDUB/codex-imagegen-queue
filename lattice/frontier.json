@@ -3,19 +3,24 @@
   "capability_id": "CAP-1",
   "grounded_in_commit": null,
   "architecture_notes": [
-    "Keep bottom-layer domain contracts pure in src/schema/ with zero upward imports."
+    "Layers: src/schema (job and preset contracts, pure) -> src/core (file store, codex runner, post-processing) -> src/actions (worker) -> src/ui (ciq CLI).",
+    "Codex runs with stdin closed and '--' before the prompt; outputs are collected from $CODEX_HOME/generated_images/<thread-id>/.",
+    "Built-in post steps call Python tools in tools/; alpha_crop.py is vendored unchanged from NESDUB/technique-library."
   ],
   "seams": {
     "load_bearing": [
-      "src/schema/geometry.ts domain types and validity predicates"
+      "src/schema/job.ts JobSpec/JobRecord/PostStep contracts and the on-disk queue layout <queue>/jobs/<state>/<id>.json"
     ],
     "provisional": [
-      "Starter geometry example contracts (replace with project-specific domain schema)"
+      "Preset prompt wording in src/schema/presets.ts",
+      "Codex event parsing and output discovery in src/core/codex.ts (depends on codex-cli behaviour, verified on 0.177.4)",
+      "Starter geometry contracts in src/schema/geometry.ts (template example, unused)"
     ]
   },
   "done_predicates": [
-    "All starter schema contracts compile cleanly under strict TypeScript",
-    "Property and round-trip laws in tests/laws/invariants.law.test.ts pass deterministically"
+    "bun test passes offline with a fake Codex runner and the real alpha tools",
+    "bunx tsc --noEmit passes under strict mode",
+    "A live ciq cutout + ciq run produces a transparent, alpha-cropped PNG"
   ],
   "open_realizations": []
 }
