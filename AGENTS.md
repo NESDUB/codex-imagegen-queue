@@ -1,4 +1,4 @@
-# __PROJECT_NAME__ — Lattice Agent Contract
+# Codex Imagegen Queue — Lattice Agent Contract
 
 This repository uses **Lattice**, a lightweight harness for **governance** (a project concept, owner decisions and locked files), **Adaptive Horizon navigation** (one active stage of work at a time), **cross-agent session handoffs**, and **contract-driven composability**. Read the files in `lattice/` for the current state rather than relying on chat memory or prose summaries.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "project": "__PROJECT_NAME__",
+  "project": "Codex Imagegen Queue",
   "owner_locked": true,
   "authority_order": [
     "explicit_owner_directive",
