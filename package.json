@@ -1,0 +1,20 @@
+{
+  "name": "codex-imagegen-queue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Queue image jobs through Codex's built-in image generation, with post-processing such as alpha checks and alpha bounding-box cropping.",
+  "bin": {
+    "ciq": "src/ui/cli.ts"
+  },
+  "scripts": {
+    "ciq": "bun src/ui/cli.ts",
+    "test": "bun test tests/",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.1.2"
+  }
+}

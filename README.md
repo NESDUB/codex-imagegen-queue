@@ -1,123 +1,91 @@
-# Lattice
+# codex-imagegen-queue
 
-> **A unified, language-agnostic harness for AI-assisted engineering: owner governance, Adaptive Horizon, cross-agent continuity, and reusable contract-driven components.**
+Queue image jobs through **Codex's built-in image generation** and post-process the results. It runs from the shell with no interactive session and **no `OPENAI_API_KEY`**: it uses your ChatGPT/Codex login, the same path as the Codex `imagegen` skill's default mode.
 
-Works out of the box with **local terminal agents** (Claude Code, Codex CLI) and **containerized web agents** (ChatGPT Web via GitHub), using **zero API keys** and **GitHub's Free tier**.
+Built for isolating UI pieces from screenshots as transparent PNG cutouts, then cropping them to their content. It's general-purpose too: `edit` and `generate` jobs, plus your own post-processing commands.
 
-Lattice has **no verification step**. Nothing has to be proven, checked or run before an agent starts, continues, finishes, hands off or merges work, and agents never wait on you to run a command. Agents run the project's own tests when useful and report honestly what they did and did not test.
-
-## How It Works
-
-```mermaid
-flowchart TB
-    subgraph S1["1. North Star"]
-        AX["lattice/axioms.json<br/><i>Evolving concept • Pillars (done_when) • Layer order</i>"]
-        DC["lattice/decisions.json → active-rules.json<br/><i>Compiled priority & supersession DAG</i>"]
-    end
-
-    subgraph S2["2. Adaptive Horizon"]
-        MP["lattice/map.json<br/><i>Fog-of-war capability radar (outcomes only)</i>"]
-        FR["lattice/frontier.json<br/><i>Single active frontier • load-bearing vs. provisional seams</i>"]
-        MP -- "Crystallize 1 at a time" --> FR
-    end
-
-    subgraph S3["3. Dual-Mode Agents"]
-        AG["Mode A (Local CLI) ↔ Mode B (Container / MCP)<br/><i>Session relay via handoff.json</i>"]
-    end
-
-    S1 --> S2 --> S3
-    S1 --> S3
-    AG -- "Frontier done / mid-flight realization → reconcile" --> MP
-```
-
-## Composability release v1 (local evolved edition)
-
-Agents inherit rules COMP-001–005 through the existing decision compiler and rules 10–13 in AGENTS.md. No separate authority or additional verification gate. The registry begins empty and grows only with active or settled project capabilities. Project-specific contracts, languages and build adapters remain project-owned.
-
-**Start here:** [Composability protocol](lattice/protocols/composability.md) · [Delegation and HTML interchange](lattice/protocols/delegation.md) · [Delegate HTML skill](skills/lattice-delegate-html/SKILL.md) · [Import skill](skills/lattice-component-import/SKILL.md) · [Runnable example](examples/composable-web/README.md).
-
-### Install this local edition
-
-For a new project, copy the extracted template (not the ZIP wrapper) into the intended project directory; stamp it locally using `bun run scripts/lattice.ts init --name "Your project" --owner YourHandle`, or Node 22+ with `node --experimental-strip-types scripts/lattice.ts init --name "Your project" --owner YourHandle`. Customize your concept, pillars, decisions and first frontier under owner authority. Use Git normally; no automatic remote creation in this local procedure.
-
-For an existing Lattice project, use the extracted **evolved** template's upgrade script from any directory. The first command is a dry run; the second applies only the listed changes. Use a clean branch and inspect the diff. It preserves project axioms, concept history, map, frontier, existing decision records and project source/tests. It refuses a divergent CLI/skill, conflicting rule ID or active handoff rather than overwrite. It is intended for the supplied baseline, not a universal migration across all Lattice forks. No commit or push.
-
-```sh
-node /path/to/evolved/lattice/scripts/composition/upgrade.mjs /path/to/project
-node /path/to/evolved/lattice/scripts/composition/upgrade.mjs /path/to/project --apply
-```
-
-`init.sh --adopt --force` no longer resets existing Lattice governance. The remote one-line install below uses GitHub's template; it will install this evolved release only after that repository is updated. This local edition has not been pushed by its creator.
-
-### Composability commands
-
-| Command after `bun run scripts/lattice.ts` | Purpose |
-| --- | --- |
-| `component find [query]` / `component show <id@version>` | Discover exact providers and contracts |
-| `compose <recipe.json> --plan` | Resolve exact dependency graph and source hashes for any declared target |
-| `compose <recipe.json> <new-output.html>` | Compile web ESM components with a trusted host template |
-| `delegate <request.json> <new-task-directory>` | Create PROMPT.md and a pinned task.json, local only |
-| `pack <experimental-dir> <preview.html> <new-output.html>` | Embed the exact source capsule in portable HTML |
-| `inspect <submission> [task.json]` | Data-only structure, scope, dependency freshness and integrity diagnostics |
-| `extract <submission> <new-directory> [task.json]` | Recover exact UTF-8 source bytes, no execution or registration |
-
-The same composition commands run via `node scripts/composition/cli.mjs` without Bun. The direct CLI is a utility, not a replacement for checking existing Lattice governance. Use `--project <root>` with that utility for an isolated example. See example README for an actual round trip. Browser assembly uses import maps and single-entry ES modules; native and WASM integration consume a dependency plan and require project-defined adapters. No arbitrary monolith-to-native conversion or guarantee of semantic correctness.
-
-## Quick Start
-
-### Create a New Project (1 Command)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NESDUB/lattice/main/init.sh | bash -s -- my-new-project
+ciq cutout screenshot.png --subject "the play button"     # queue a job
+ciq run                                                  # process the queue
+# -> ~/.local/share/codex-imagegen-queue/out/screenshot-the-play-button.png
 ```
-Add `--public` to also apply the `main` Branch Ruleset, or customize with `--name` and `--layers`.
 
-### Adopt Into an Existing Project (1 Command)
-Run from inside your existing Git repository (needs only `git`, `bun`, `curl` — never touches your `src/`, `tests/`, `README.md`, or `package.json`):
+## How it works
+
+1. **Queue.** Each job is a JSON file under `<queue>/jobs/<pending|running|done|failed>/`. State changes are atomic renames, so a crash never leaves a job in two places. A worker that was interrupted puts its job back on `pending` the next time it starts.
+2. **Generate.** The worker runs one job at a time with `codex exec --json --sandbox read-only -i <image>`:
+   - stdin is closed, because otherwise `codex exec` waits for more input;
+   - approval prompts are turned off.
+   - The prompt tells Codex to use its built-in `image_gen` tool and to ask for a transparent background.
+   - Codex saves results under `$CODEX_HOME/generated_images/<thread-id>/`. The worker collects them by the thread ID from the event stream.
+3. **Post-process.** Each generated image runs through the job's steps in order. The original file is never modified.
+
+   | Step | Does |
+   |---|---|
+   | `alpha-check` | Fails unless the image has an alpha channel and enough fully transparent pixels. This catches "transparent" results that came back with a flat backdrop. |
+   | `alpha-crop` | Crops to the alpha bounding box **without resampling**, keeping any ICC profile and checking the saved pixels. Threshold 0 keeps the faintest shadow edges. Uses `tools/alpha_crop.py`, vendored unchanged from [NESDUB/technique-library](https://github.com/NESDUB/technique-library) (`techniques/image-processing/alpha-bounding-box-cropping`). |
+   | `exec` | Any command, with `{in}` and `{out}` replaced by the step's input and output PNG paths. |
+
+4. **File.** Images that pass every step are copied to the output folder as `<name>.png`, `<name>-2.png` and so on. Codex sometimes generates more than one image per job.
+5. **Retry.**
+   - A failed generation or post-processing step is retried, up to `--max-attempts` (default 3).
+   - Usage or rate limits put the job back with exponential backoff: 1, 2, 4 minutes and so on, up to an hour. A quota wait doesn't use up an attempt.
+
+## Requirements
+
+- [Codex CLI](https://github.com/openai/codex), logged in, with the `image_generation` feature enabled. It's on by default; check with `codex features list`.
+- [Bun](https://bun.sh) 1.4+.
+- Python 3 with Pillow (`pip install pillow`), for the alpha tools.
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NESDUB/lattice/main/init.sh | bash -s -- --adopt
+git clone https://github.com/NESDUB/codex-imagegen-queue.git && cd codex-imagegen-queue
+bun install
+bun link            # puts `ciq` on PATH; or run `bun src/ui/cli.ts ...`
+ciq doctor
 ```
 
-## Everyday Commands Cheat Sheet
+## Commands
 
-| Command | Purpose |
-| :--- | :--- |
-| `bun run scripts/lattice.ts status` | Pulse: active frontier, governance issues, drift flags, and any pending session handoff. |
-| `bun run scripts/lattice.ts horizon show \| check` | Inspect pillars, capability map, active frontier and logged realizations; check fog-of-war and dependency rules. |
-| `bun run scripts/lattice.ts horizon crystallize <CAP-ID> --done "..."` | Crystallize one `uncommitted` capability into `lattice/frontier.json` grounded in current `HEAD`. |
-| `bun run scripts/lattice.ts horizon reconcile` | Bank a completed frontier as `settled`, clear `frontier.json`, and surface realizations before reshaping `map.json`. |
-| `bun run scripts/lattice.ts horizon pivot --reason "..." [--return-to-fog]` | Record a mid-flight architectural realization (and optionally return the active frontier to fog). |
-| `bun run scripts/lattice.ts handoff set --cross-mode --objective "..."` | Create a schema v2.0 baton with bindings, relay identity, dead ends, assumptions and scope fence. |
-| `bun run scripts/lattice.ts handoff show \| check \| ack \| clear` | Inspect or admit a baton, acknowledge external refs, or close it. |
-| `bun run scripts/lattice.ts resolve <path>` | Query the active constraints for a path; reports `UNSAT_CONFLICT`. |
-| `bun run scripts/lattice.ts compile` | Recompile `lattice/decisions.json` → `lattice/active-rules.json` (SHA-256 bound). |
-| `bun run scripts/lattice.ts flag --type <conflict\|stale\|realization> --summary "..."` | Log drift or mid-frontier realizations without derailing active work (`--github` files an issue). |
-| `bun run scripts/lattice.ts twin \| sweep \| fork` | Zero-API-key local adversarial twin, entropy sweep, and speculative `git worktree` spikes. |
+```
+ciq cutout <image> --subject "..." [--name NAME] [--out DIR] [--no-crop] [--threshold N]
+ciq add <cutout|edit|generate> --subject "..." [--image FILE]... [--transparent] [--exec "CMD {in} {out}"]...
+ciq batch jobs.json            # or .jsonl; every entry is validated before any is queued
+ciq run [--watch] [--max-attempts N]
+ciq list [state]   ciq show <id>   ciq retry <id>   ciq doctor
+```
 
-## Session Handoffs
+- **Queue folder:** `--queue DIR`, or the `CIQ_HOME` environment variable. The default is `~/.local/share/codex-imagegen-queue`.
+- **Output folder:** `--out DIR`, per job. The default is `<queue>/out`.
+- **Prompt:** `--prompt` replaces the preset wording with your own. `--model` picks a Codex model.
 
-Outgoing agents commit and push relevant state, then `handoff set --cross-mode --objective "..." --ref 'path :: why'` on the active branch. Add rejected approaches (`--dead-end`), provisional or confirmed assumptions, `--next-file`, `--do-not-touch`, and versioned external references as needed. A new baton chains its prior ID unless `--fresh` is used.
+**Presets**
 
-Incoming agents run `handoff check`. `READY` means continue; a detected `STALE_HANDOFF`, `GOVERNANCE_DRIFT`, or `BLOCKED` means halt. Acknowledge external references with `handoff ack --have '<locator>'` for this baton only. A handoff cannot override governance or the frontier.
+| Preset | Prompt | Default steps |
+|---|---|---|
+| `cutout` | Isolate `<subject>` from the attached image, kept faithful (no redesign), on a transparent background with clean, halo-free edges | `alpha-check` (at least 5% transparent), `alpha-crop` (threshold 0) |
+| `edit` | Apply `<subject>` to the attached image and change nothing else; `--transparent` adds a transparent background | `alpha-check` if transparent |
+| `generate` | Create `<subject>`; `--transparent` adds a transparent background | `alpha-check` if transparent |
 
-Finish with `handoff clear` and commit the deletion, or explicitly relay on the branch. See [the Lattice skill](skills/lattice/SKILL.md#session-handoff-handoffjson) for the full lifecycle and schema.
+**Batch file**
 
-## What's Inside
+```json
+[
+  {"preset": "cutout", "subject": "the play button", "images": ["shots/player.png"], "name": "play"},
+  {"preset": "cutout", "subject": "the volume slider", "images": ["shots/player.png"], "crop": false},
+  {"preset": "generate", "subject": "a glossy chrome knob, top-down", "transparent": true,
+   "exec": [["magick", "{in}", "-resize", "512x512", "{out}"]]}
+]
+```
 
-| Path | Role | Locked? |
-| :--- | :--- | :--- |
-| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/settings.json` | Operating contract & compaction hook | 🔒 Yes |
-| `lattice/axioms.json` | North Star: evolving `concept` + `concept_history`, observable `pillars[]`, `non_goals`, `layer_order` | 🔒 Yes, except `concept` (changes with an appended history entry) |
-| `lattice/decisions.json` → `lattice/active-rules.json` | Priority/supersession rule DAG + compiled ruleset | 🔒 Yes |
-| `lattice/map.json` + `lattice/frontier.json` | Fog-of-war capability radar + single active frontier | 🔒 Yes |
-| `scripts/lattice.ts` | Zero-dependency Bun CLI engine | 🔒 Yes |
-| `.github/CODEOWNERS`, `export-bundle.yml` | Review ownership & optional offline bundle export for web agents (`LATTICE_CI=true`) | 🔒 Yes |
-| `package.json`, lockfiles | Your dependencies: open to agents | ✏️ Unlocked |
-| `init.sh` | Dual-mode one-line bootstrapper (New Repo + `--adopt`) | 🔒 Template |
-| `skills/lattice/SKILL.md` and the two contribution skills | Portable Agent Skills | 🔒 Yes |
-| `src/schema/geometry.ts`, `tests/laws/` | Minimal starter contract & zero-dep mathematical laws | `tests/` 🔒 |
+Relative image and `out` paths resolve against the batch file's folder.
 
-"Locked" means agents need your authorization (given in the conversation counts) to edit it. Nothing enforces it mechanically.
+## Notes and limits
 
-## Release verification
+- **Fidelity.** The model redraws the element rather than copying its pixels. It's usually close, but compare important assets with the source.
+- **One worker per queue.** A lock in `<queue>/worker.lock` enforces this, and a lock left by a dead process is taken over. Jobs run one at a time because each Codex image call is slow and counts against your plan's limits.
+- **Codex rules.** Generation follows Codex's own sandbox and content rules.
+- **Testing.** `bun test` runs offline against a fake Codex, using the real alpha tools on synthetic PNGs. `bunx tsc --noEmit` type-checks.
 
-See [RELEASE-NOTES.md](RELEASE-NOTES.md). Run `node --test tests/composability.test.mjs` for the new dependency, prompt and interchange laws. `python3 tests/composition-browser.py` is an optional actual browser test (Playwright + Chromium). `python3 tests/composition-upgrade.py /path/to/original/lattice-main` validates migration against the supplied original source. Existing Bun starter laws are unchanged.
+## Project governance
+
+The repo uses [Lattice](https://github.com/NESDUB/lattice). Agents read `AGENTS.md` and `lattice/`. The Lattice template's own docs and example live in `lattice/protocols/` and `examples/`.
